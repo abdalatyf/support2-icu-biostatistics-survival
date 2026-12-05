@@ -771,11 +771,17 @@ def save_fig1_table1_clinical_profile(
 
 
 def save_fig2_aor_forest_plot(aor_df: pd.DataFrame, out_path: Path) -> None:
-    """Fig 2 (1700x970 px): Crude vs. Adjusted Odds Ratio (aOR) Forest Plot with Asymmetric 95% CIs."""
+    """Fig 2: Crude vs. Adjusted Odds Ratio (aOR) Forest Plot with Asymmetric 95% CIs."""
     _apply_clean_style()
     plot_df = aor_df.iloc[::-1].reset_index(drop=True)
 
-    fig, ax = plt.subplots(figsize=PORTFOLIO_FIGSIZE, dpi=PORTFOLIO_DPI)
+    fig, (ax, ax_tbl) = plt.subplots(
+        1,
+        2,
+        figsize=(16.5, 9.5),
+        dpi=150,
+        gridspec_kw={"width_ratios": [2.7, 1.35], "wspace": 0.04},
+    )
     y_pos = np.arange(len(plot_df))
     xerr_adj = compute_forest_xerr(plot_df)
 
@@ -825,30 +831,52 @@ def save_fig2_aor_forest_plot(aor_df: pd.DataFrame, out_path: Path) -> None:
         fontweight="bold",
         color=PALETTE["navy"],
     )
-    ax.set_title(
+    fig.suptitle(
         "Multivariable Logistic Regression (Unpenalized MLE): In-Hospital Mortality Risk Factors (n = 9,037)",
         fontsize=15.5,
         fontweight="bold",
         color=PALETTE["navy"],
-        pad=16,
+        y=0.965,
     )
     ax.grid(axis="x", which="both", zorder=0)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
 
-    # Right-side annotation column with exact aOR (95% CI) & p-value
+    ax.legend(
+        loc="upper center",
+        bbox_to_anchor=(0.5, 1.075),
+        ncol=3,
+        frameon=True,
+        facecolor="white",
+        fontsize=10.2,
+    )
+
+    # Dedicated clean right-hand table axis for exact aOR (95% CI) & p-value
+    ax_tbl.set_ylim(ax.get_ylim())
+    ax_tbl.set_xlim(0, 1)
+    ax_tbl.axis("off")
+    ax_tbl.text(
+        0.02,
+        len(plot_df) - 0.35,
+        "Adjusted OR (95% CI), p-value",
+        va="center",
+        ha="left",
+        fontsize=10.5,
+        fontweight="bold",
+        color=PALETTE["navy"],
+    )
     for idx, r in plot_df.iterrows():
         p_txt = "<0.001" if r["p_value"] < 0.001 else f"{r['p_value']:.3f}"
         label_txt = (
             f"aOR {r['aOR']:.2f} ({r['ci_low']:.2f}–{r['ci_high']:.2f}), p={p_txt}"
         )
-        ax.text(
-            11.2,
+        ax_tbl.text(
+            0.02,
             idx - 0.10,
             label_txt,
             va="center",
             ha="left",
-            fontsize=10,
+            fontsize=10.2,
             fontweight="bold" if r["p_value"] < 0.05 else "normal",
             color=PALETTE["navy"] if r["p_value"] < 0.05 else PALETTE["slate"],
             bbox=dict(
@@ -859,7 +887,6 @@ def save_fig2_aor_forest_plot(aor_df: pd.DataFrame, out_path: Path) -> None:
             ),
         )
 
-    ax.legend(loc="lower right", frameon=True, facecolor="white", fontsize=10.5)
     fig.text(
         0.5,
         0.018,
@@ -868,8 +895,8 @@ def save_fig2_aor_forest_plot(aor_df: pd.DataFrame, out_path: Path) -> None:
         fontsize=9.5,
         color=PALETTE["slate"],
     )
-    fig.subplots_adjust(left=0.27, right=0.97, top=0.90, bottom=0.11)
-    fig.savefig(out_path, dpi=PORTFOLIO_DPI)
+    fig.subplots_adjust(left=0.22, right=0.98, top=0.86, bottom=0.10)
+    fig.savefig(out_path, dpi=150, bbox_inches="tight", pad_inches=0.25)
     plt.close(fig)
 
 
@@ -1030,14 +1057,14 @@ def save_fig4_kaplan_meier_and_cox(
     survival_metrics: dict[str, Any],
     out_path: Path,
 ) -> None:
-    """Fig 4 (1700x970 px): 4-Arm Kaplan-Meier with add_at_risk_counts + Multivariable Cox aHR Forest Plot."""
+    """Fig 4: 4-Arm Kaplan-Meier with add_at_risk_counts + Multivariable Cox aHR Forest Plot."""
     _apply_clean_style()
     fig, (ax1, ax2) = plt.subplots(
         1,
         2,
-        figsize=PORTFOLIO_FIGSIZE,
-        dpi=PORTFOLIO_DPI,
-        gridspec_kw={"width_ratios": [1.15, 1.0]},
+        figsize=(19.5, 10.5),
+        dpi=150,
+        gridspec_kw={"width_ratios": [1.1, 1.05]},
     )
     fig.suptitle(
         f"Longitudinal Survival Analysis (N = 9,105, Follow-up up to 2,029 Days) — Harrell's C-Index = {survival_metrics['harrell_c_index']:.3f}",
@@ -1124,7 +1151,7 @@ def save_fig4_kaplan_meier_and_cox(
 
     ax2.axvline(1.0, linestyle="--", color=PALETTE["crimson"], linewidth=1.4, zorder=2)
     ax2.set_xscale("log")
-    ax2.set_xlim(0.75, 5.2)
+    ax2.set_xlim(0.75, 6.2)
     ax2.set_yticks(y_pos)
     ax2.set_yticklabels(
         plot_df["label"], fontsize=10, fontweight="bold", color=PALETTE["navy"]
@@ -1154,8 +1181,8 @@ def save_fig4_kaplan_meier_and_cox(
         fontsize=9.2,
         color=PALETTE["slate"],
     )
-    fig.subplots_adjust(left=0.06, right=0.97, top=0.87, bottom=0.18, wspace=0.45)
-    fig.savefig(out_path, dpi=PORTFOLIO_DPI)
+    fig.subplots_adjust(left=0.12, right=0.97, top=0.87, bottom=0.22, wspace=0.58)
+    fig.savefig(out_path, dpi=150, bbox_inches="tight", pad_inches=0.25)
     plt.close(fig)
 
 

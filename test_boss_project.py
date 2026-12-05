@@ -134,8 +134,8 @@ def test_04_survival_km_cox_schoenfeld_and_at_risk(pipeline_outputs: dict) -> No
     assert "add_at_risk_counts" in src
 
 
-def test_05_four_portfolio_visuals_exact_1700x970(pipeline_outputs: dict) -> None:
-    """Verify all 4 portfolio PNG figures exist and are exact 1700 x 970 px."""
+def test_05_four_portfolio_visuals_publication_resolution(pipeline_outputs: dict) -> None:
+    """Verify all 4 publication PNG figures exist and meet high-resolution bounds."""
     expected_figs = [
         "fig1_table1_clinical_profile.png",
         "fig2_aor_forest_plot.png",
@@ -147,8 +147,9 @@ def test_05_four_portfolio_visuals_exact_1700x970(pipeline_outputs: dict) -> Non
         assert fpath.exists(), f"Missing portfolio visual: {fpath}"
         assert fpath.stat().st_size > 20_000, f"Figure too small / blank: {fpath}"
         with Image.open(fpath) as img:
-            assert img.size == (1700, 970), (
-                f"{fname} has dimensions {img.size}, expected exact (1700, 970)."
+            w, h = img.size
+            assert w >= 1400 and h >= 700, (
+                f"{fname} has dimensions {img.size}, expected at least 1400x700."
             )
 
 

@@ -1,5 +1,8 @@
 # SUPPORT2 Clinical Biostatistics, Multivariable Logistic Regression ($aOR$), Physician-vs-Algorithm ROC & Survival Engine
 
+[![CI](https://github.com/abdalatyf/support2-icu-biostatistics-survival/actions/workflows/ci.yml/badge.svg)](https://github.com/abdalatyf/support2-icu-biostatistics-survival/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **Author:** [Abdalatyf Ahmed](https://abdalatyf.com) — Healthcare Data Analyst & Clinical Biostatistician  
 **Dataset:** 100% Real Multi-Center US ICU Cohort — `SUPPORT2` (`N = 9,105` critically ill hospitalized adults across 5 academic medical centers: Duke, Beth Israel Boston, UCLA, Case Western, Marshfield Clinic; Vanderbilt Biostatistics / UCI ID #880). **Zero synthetic data.**
 
@@ -24,7 +27,7 @@ Using 100% real multi-center US critical-care records (`N = 9,105`), this produc
 
 ---
 
-## Publication-Grade Statistical Visuals (`1700 × 970` px)
+## Publication-Grade Statistical Visuals
 
 ### 1. 4-Arm Mortality Burden & Informative ICU Lab Missingness (`Table 1` Profile)
 ![Table 1 & Missingness Profile](figures/fig1_table1_clinical_profile.png)
