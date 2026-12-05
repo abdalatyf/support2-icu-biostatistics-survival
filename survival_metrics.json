@@ -1,0 +1,62 @@
+{
+  "km_total_n": 9105,
+  "cox_complete_case_n": 9037,
+  "omnibus_logrank_stat": 650.15,
+  "omnibus_logrank_p": 1.350259797663604e-140,
+  "pairwise_logrank_p": {
+    "ARF/MOSF_vs_COPD/CHF/Cirrhosis": 1.8768471552720998e-20,
+    "Cancer_vs_COPD/CHF/Cirrhosis": 2.648180600905998e-112,
+    "Coma_vs_COPD/CHF/Cirrhosis": 1.2751424378686498e-104
+  },
+  "harrell_c_index": 0.7004,
+  "stratified_c_index": 0.682,
+  "ph_violated_covariates": [
+    "dz_ARF_MOSF",
+    "dz_Cancer",
+    "dz_Coma",
+    "sex_male",
+    "aps",
+    "meanbp",
+    "diabetes",
+    "ca_yes",
+    "ca_metastatic"
+  ],
+  "arm_survival": {
+    "COPD/CHF/Cirrhosis": {
+      "n": 2862,
+      "deaths": 1734,
+      "death_rate_pct": 60.59,
+      "median_survival_days": 634.0,
+      "surv_180d": 0.6792,
+      "surv_60d": 0.7973,
+      "surv_365d": 0.5828
+    },
+    "ARF/MOSF": {
+      "n": 4227,
+      "deaths": 2723,
+      "death_rate_pct": 64.42,
+      "median_survival_days": 187.0,
+      "surv_180d": 0.5032,
+      "surv_60d": 0.5895,
+      "surv_365d": 0.4419
+    },
+    "Cancer": {
+      "n": 1420,
+      "deaths": 1260,
+      "death_rate_pct": 88.73,
+      "median_survival_days": 140.0,
+      "surv_180d": 0.4387,
+      "surv_60d": 0.6965,
+      "surv_365d": 0.2773
+    },
+    "Coma": {
+      "n": 596,
+      "deaths": 484,
+      "death_rate_pct": 81.21,
+      "median_survival_days": 12.0,
+      "surv_180d": 0.245,
+      "surv_60d": 0.307,
+      "surv_365d": 0.2214
+    }
+  }
+}
